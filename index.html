@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ads Copy Bot</title>
+  <style>
+    /* ===== Calm Green Theme ===== */
+    :root{
+      --green:#22c55e;          /* soft primary */
+      --green-700:#16a34a;
+      --green-25:#f6fdf8;       /* very pale panel bg */
+      --ink:#0b1220;
+      --muted:#6b7280;          /* helper text */
+      --border:#e7eef5;         /* soft border */
+      --bg:#fbfcfe;             /* page background */
+      --input-bg:#ffffff;       /* input background */
+      --shadow:0 6px 24px rgba(2,6,23,.05);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:var(--ink);
+      background:
+        radial-gradient(90rem 60rem at 20% -10%, #e8ffe5 0%, transparent 35%),
+        radial-gradient(70rem 40rem at 120% -20%, #e8fff1 0%, transparent 35%),
+        var(--bg);
+    }
+    .wrap{max-width:960px; margin:40px auto; padding:0 18px}
+    .header{
+      background:linear-gradient(180deg, var(--green-25), #fff);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:26px 22px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+    }
+    .header h1{margin:0 0 6px 0; font-size:26px; line-height:1.25; font-weight:800}
+    .header p{margin:0; color:var(--muted); font-size:14.5px}
+
+    form{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .section-title{
+      font-size:15px;
+      font-weight:700;
+      color:var(--green-700);
+      margin:6px 0 10px;
+      letter-spacing:.2px;
+    }
+    .card{
+      background:var(--green-25);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:18px;
+      margin-bottom:14px;
+    }
+    .grid{display:grid; gap:16px}
+    @media (min-width:768px){ .grid-2{grid-template-columns:1fr 1fr} }
+
+    label{display:block; font-weight:600; margin-bottom:6px; font-size:14px}
+    .req{color:#b91c1c; margin-left:4px}
+    .help{color:var(--muted); font-weight:400; font-size:12.5px; margin-top:6px}
+
+    input[type="text"], input[type="email"], input[type="url"], textarea{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px 14px;
+      font:inherit; color:inherit; background:var(--input-bg);
+      transition:border-color .15s, box-shadow .15s, background .15s;
+      line-height:1.4;
+    }
+    textarea{min-height:120px; resize:vertical}
+    input::placeholder, textarea::placeholder{color:#9aa4b2}
+    input:focus, textarea:focus{
+      outline:none; border-color:var(--green);
+      box-shadow:0 0 0 3px rgba(34,197,94,.16);
+      background:#fff;
+    }
+    .row{display:flex; flex-direction:column}
+
+    /* Center the button (and notices) */
+    .actions{
+      margin-top:6px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center; /* centered */
+      text-align:center;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:0; background:var(--green); color:#0b1a0f;
+      font-weight:800; padding:12px 18px; border-radius:12px;
+      cursor:pointer;
+      transition:transform .04s ease, filter .15s ease, background .15s ease;
+      box-shadow:0 6px 18px rgba(16,185,129,.18);
+    }
+    button:hover{filter:saturate(110%)}
+    button:active{transform:translateY(1px)}
+    button[disabled]{opacity:.75; cursor:not-allowed}
+
+    .notice{display:none; padding:10px 12px; border-radius:10px; font-size:14px}
+    .notice.ok{background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0}
+    .notice.err{background:#fef2f2; color:#7f1d1d; border:1px solid #fecaca}
+
+    /* template checkboxes */
+    .checks{display:flex; gap:16px; flex-wrap:wrap}
+    .check{
+      display:flex; align-items:center; gap:8px;
+      background:#fff; border:1px solid var(--border); padding:10px 12px;
+      border-radius:10px;
+    }
+    .check input{width:18px; height:18px}
+    .error-text{display:none; color:#b91c1c; font-size:13px; margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Ads Copy Bot</h1>
+      <p>This bot helps Constellation’s advertising team quickly produce compliant, on-brand landing page copy and Google Ads copy for law firm clients.</p>
+    </div>
+
+    <form id="adsCopyBotForm" novalidate>
+
+      <!-- Choose template (NEW) -->
+      <div class="section-title">Choose template</div>
+      <div class="card">
+        <div class="checks" role="group" aria-labelledby="choose-template">
+          <label class="check">
+            <input type="checkbox" id="tpl1" name="templates" value="1" />
+            <span>Template 1</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="tpl2" name="templates" value="2" />
+            <span>Template 2</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="tpl3" name="templates" value="3" />
+            <span>Template 3</span>
+          </label>
+        </div>
+        <div id="tplError" class="error-text">Please select at least one template.</div>
+        <div class="help">Select one or more templates to generate. Minimum: one.</div>
+      </div>
+
+      <!-- Firm & Keywords -->
+      <div class="section-title">Firm & keywords</div>
+      <div class="card grid grid-2">
+        <div class="row">
+          <label for="lawFirmName">Law Firm Name <span class="req">*</span></label>
+          <input id="lawFirmName" name="lawFirmName" type="text" placeholder="Enter Law Firm Name" required />
+          <div class="help">Add your target law firm here.</div>
+        </div>
+        <div class="row">
+          <label for="practiceArea">Practice Area <span class="req">*</span></label>
+          <input id="practiceArea" name="practiceArea" type="text" placeholder="e.g., Personal Injury, Family Law" required />
+          <div class="help">Add the primary practice area.</div>
+        </div>
+        <div class="row" style="grid-column:1 / -1">
+          <label for="primaryKeywords">Primary Keywords <span class="req">*</span></label>
+          <input id="primaryKeywords" name="primaryKeywords" type="text" placeholder="Enter Primary Keywords" required />
+          <div class="help">Target keywords for this campaign.</div>
+        </div>
+      </div>
+
+      <!-- URLs & Locations -->
+      <div class="section-title">URLs & locations</div>
+      <div class="card grid grid-2">
+        <div class="row">
+          <label for="homepageUrl">Website Homepage URL <span class="req">*</span></label>
+          <input id="homepageUrl" name="homepageUrl" type="url" placeholder="https://example.com" required />
+          <div class="help">Strictly the homepage URL.</div>
+        </div>
+        <div class="row">
+          <label for="targetLocations">Target Locations <span class="req">*</span></label>
+          <input id="targetLocations" name="targetLocations" type="text" placeholder="e.g., Cleveland, OH; Akron, OH" required />
+          <div class="help">Cities/areas to target.</div>
+        </div>
+        <div class="row">
+          <label for="services">Services <span class="req">*</span></label>
+          <input id="services" name="services" type="text" placeholder="e.g., Car Accidents, Slip & Fall, Wrongful Death" required />
+          <div class="help">List the services offered.</div>
+        </div>
+        <div class="row">
+          <label for="aboutUrl">Website URL (About Page or etc.) <span class="req">*</span></label>
+          <input id="aboutUrl" name="aboutUrl" type="url" placeholder="https://example.com/about" required />
+          <div class="help">The About page is preferred.</div>
+        </div>
+        <div class="row">
+          <label for="gbpLink">Google Business Profile Link <span class="req">*</span></label>
+          <input id="gbpLink" name="gbpLink" type="url" placeholder="Paste the Google Business Profile URL" required />
+        </div>
+        <div class="row">
+          <label for="submitterEmail">Email of the Submitter <span class="req">*</span></label>
+          <input id="submitterEmail" name="submitterEmail" type="email" placeholder="name@company.com" required />
+          <div class="help">We’ll email the generated copy to this address.</div>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="section-title">Notes</div>
+      <div class="card">
+        <label for="notes">Notes <span class="req">*</span></label>
+        <textarea id="notes" name="notes" placeholder="Any additional info for the writer (e.g., complex multi-state PI focus; $50M+ recovered)." required></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="submitBtn" type="submit">Submit</button>
+        <div style="flex-basis:100%"></div>
+        <div id="noticeOk" class="notice ok">Submitted successfully. You’re all set.</div>
+        <div id="noticeErr" class="notice err">Submission failed. Please try again.</div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('adsCopyBotForm');
+      const btn  = document.getElementById('submitBtn');
+      const ok   = document.getElementById('noticeOk');
+      const err  = document.getElementById('noticeErr');
+      const tplError = document.getElementById('tplError');
+
+      const show = el => el.style.display = 'inline-block';
+      const hide = el => el.style.display = 'none';
+
+      function getTemplateSelection() {
+        // map checkbox values -> required labels
+        const map = { "1":"One", "2":"Two", "3":"Three" };
+        const boxes = Array.from(document.querySelectorAll('input[name="templates"]:checked'));
+        const labels = boxes
+          .map(b => map[b.value])
+          .filter(Boolean);
+
+        return {
+          labels,                                   // array like ["One","Two"]
+          formatted: labels.join(', ')              // string like "One, Two"
+        };
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault(); hide(ok); hide(err); hide(tplError);
+
+        // Validate at least one template
+        const sel = getTemplateSelection();
+        if (sel.labels.length === 0) {
+          tplError.style.display = 'block';
+          document.querySelector('input[name="templates"]').focus();
+          return;
+        }
+
+        // Native field validation
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+
+        const payload = {
+          templates:        sel.formatted,  // EXACT required format e.g. "One, Two, Three" or "Two"
+          lawFirmName:      document.getElementById('lawFirmName').value.trim(),
+          practiceArea:     document.getElementById('practiceArea').value.trim(),
+          primaryKeywords:  document.getElementById('primaryKeywords').value.trim(),
+          homepageUrl:      document.getElementById('homepageUrl').value.trim(),
+          targetLocations:  document.getElementById('targetLocations').value.trim(),
+          services:         document.getElementById('services').value.trim(),
+          aboutUrl:         document.getElementById('aboutUrl').value.trim(),
+          googleBusinessProfileLink: document.getElementById('gbpLink').value.trim(),
+          submitterEmail:   document.getElementById('submitterEmail').value.trim(),
+          notes:            document.getElementById('notes').value.trim(),
+          submittedAtIso:   new Date().toISOString(),
+          source:           "ads-copy-bot-form-v3"
+        };
+
+        const original = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Submitting…';
+
+        try {
+          const res = await fetch('https://n8n-14lp.onrender.com/webhook/new-ads-copy-bot', {
+            method:'POST',
+            headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body: JSON.stringify(payload),
+            mode:'cors',
+            redirect:'follow'
+          });
+          if(!res.ok) throw new Error('Non-200 response');
+
+          btn.textContent = 'Done';
+          show(ok);
+        } catch (e) {
+          btn.disabled = false; btn.textContent = original;
+          show(err); console.error(e);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
