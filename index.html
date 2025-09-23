@@ -153,7 +153,7 @@
           </label>
         </div>
         <div id="tplError" class="error-text">Please select at least one template.</div>
-        <div class="help">Select one or more templates to generate. Minimum: one.</div>
+        <div class="help">Select only ONE to proceed.</div>
       </div>
 
       <!-- Firm & Keywords -->
@@ -236,6 +236,17 @@
 
       const show = el => el.style.display = 'inline-block';
       const hide = el => el.style.display = 'none';
+
+      // ---- ONLY CHANGE: enforce single selection for "templates" ----
+      const tplInputs = Array.from(document.querySelectorAll('input[name="templates"]'));
+      tplInputs.forEach(input => {
+        input.addEventListener('change', () => {
+          if (input.checked) {
+            tplInputs.forEach(other => { if (other !== input) other.checked = false; });
+          }
+        });
+      });
+      // ---------------------------------------------------------------
 
       function getTemplateSelection() {
         // map checkbox values -> required labels
